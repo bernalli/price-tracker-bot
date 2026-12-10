@@ -167,9 +167,10 @@ def test_iso_currencies_is_the_money_set() -> None:
     assert ISO_CURRENCIES is money.ACCEPTED_CURRENCIES
     for code in ("USD", "EUR", "XAF", "XOF", "XPF", "XCD"):
         assert code in ISO_CURRENCIES
-    for code in ("XXX", "XTS", "XAU", "ADP", "XCG"):
+    for code in ("XXX", "XTS", "XAU", "ADP", "XCG", "BGN"):
         assert code not in ISO_CURRENCIES
-    assert len(ISO_CURRENCIES) == 153, f"the set is date-dependent (got {len(ISO_CURRENCIES)})"
+    # Babel 2.19.0 / CLDR retired BGN (adopted EUR), reducing the tendered set from 153 to 152.
+    assert len(ISO_CURRENCIES) == 152, f"the set is date-dependent (got {len(ISO_CURRENCIES)})"
 
 
 def test_gen_script_check_mode(tmp_path: Path) -> None:

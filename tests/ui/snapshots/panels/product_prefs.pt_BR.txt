@@ -12,7 +12,7 @@ text:
    | [🚦 Throttle: [5 per hour 5 per hour 5 per hour] 🚦 Throttle: [5 per hour 5 per hour 5 per hour] 🚦 Throttle: [5 per hour 5 per hour 5 per hour]]
    | [🌍 Timezone: Europe/Berlin 🌍 Timezone: Europe/Berlin 🌍 Timezone: Europe/Berlin]
 keyboard:
-   [1 horas](cb:p:7:mu:1)  [8 h](cb:p:7:mu:8)
+   [1 h](cb:p:7:mu:1)  [8 h](cb:p:7:mu:8)
    [1 dia](cb:p:7:mu:24)
    [[Forever Forever Forever]](cb:p:7:mu:0)
    [[🔔 Unmute 🔔 Unmute 🔔 Unmute]](cb:p:7:mu:off)
