@@ -120,11 +120,18 @@ async def test_chart_series_is_chronological(monkeypatch) -> None:
 async def test_unparsable_price_is_dropped_not_plotted_as_zero(monkeypatch) -> None:
     # The repository turns a non-decimal price into Decimal("0"); plotting that
     # drags the y-axis down to zero and squashes the real variation into a band.
+    day = (datetime.now(UTC) - timedelta(days=10)).date()
     rows = [
-        {"checked_at": "2026-09-01T10:00:00+00:00", "price": "352.00"},
-        {"checked_at": "2026-09-02T10:00:00+00:00", "price": "0"},
-        {"checked_at": "2026-09-03T10:00:00+00:00", "price": "345.00"},
-        {"checked_at": "2026-09-04T10:00:00+00:00", "price": "349.00"},
+        {"checked_at": f"{day.isoformat()}T10:00:00+00:00", "price": "352.00"},
+        {"checked_at": f"{(day + timedelta(days=1)).isoformat()}T10:00:00+00:00", "price": "0"},
+        {
+            "checked_at": f"{(day + timedelta(days=2)).isoformat()}T10:00:00+00:00",
+            "price": "345.00",
+        },
+        {
+            "checked_at": f"{(day + timedelta(days=3)).isoformat()}T10:00:00+00:00",
+            "price": "349.00",
+        },
     ]
     db = _fake_db(rows)
     captured = _spy_on_render(monkeypatch)
@@ -162,15 +169,16 @@ async def test_chart_asks_the_repository_for_a_time_window(monkeypatch) -> None:
 
 
 async def test_chart_drops_malformed_and_non_finite_points(monkeypatch) -> None:
+    day = (datetime.now(UTC) - timedelta(days=10)).date().isoformat()
     rows: list[dict[str, Any]] = [
-        {"checked_at": "2026-09-01T10:00:00Z", "price": "352.00"},
-        {"checked_at": "2026-09-01T11:00:00Z", "price": "NaN"},
-        {"checked_at": "2026-09-01T12:00:00Z", "price": "Infinity"},
-        {"checked_at": "2026-09-01T13:00:00Z", "price": "0"},
-        {"checked_at": "2026-09-01T14:00:00Z", "price": "-1"},
-        {"checked_at": "2026-09-01T15:00:00Z"},
+        {"checked_at": f"{day}T10:00:00Z", "price": "352.00"},
+        {"checked_at": f"{day}T11:00:00Z", "price": "NaN"},
+        {"checked_at": f"{day}T12:00:00Z", "price": "Infinity"},
+        {"checked_at": f"{day}T13:00:00Z", "price": "0"},
+        {"checked_at": f"{day}T14:00:00Z", "price": "-1"},
+        {"checked_at": f"{day}T15:00:00Z"},
         {"checked_at": 123, "price": "345.00"},
-        {"checked_at": "2026-09-01T16:00:00+00:00", "price": "349.00"},
+        {"checked_at": f"{day}T16:00:00+00:00", "price": "349.00"},
     ]
     db = _fake_db(rows)
     captured = _spy_on_render(monkeypatch)
