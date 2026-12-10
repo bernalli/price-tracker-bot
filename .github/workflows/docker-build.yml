@@ -92,6 +92,7 @@ jobs:
           # Asserting agreement, not merely a non-empty string: an image built
           # from stale sources would still print something.
           test "${declared}" = "${reported}"
-          docker run --rm price-tracker:smoke python -c 'import price_tracker.main; import price_tracker.core.fetch; import zstandard; assert zstandard.__version__ == "0.25.0"'
+          locked_zstd=$(python3 -c "import tomllib; print(next(p['version'] for p in tomllib.load(open('uv.lock','rb'))['package'] if p['name'] == 'zstandard'))")
+          docker run --rm -e LOCKED_ZSTD="${locked_zstd}" price-tracker:smoke python -c 'import os, price_tracker.main, price_tracker.core.fetch, zstandard; assert zstandard.__version__ == os.environ["LOCKED_ZSTD"]'
           docker run --rm price-tracker:smoke python -c "import sys; from PIL import features; sys.exit(0 if all(features.check(f) for f in ('jpg', 'zlib', 'freetype2', 'webp')) else 1)"
           docker run --rm price-tracker:smoke python -c "import pathlib, matplotlib; assert (pathlib.Path(matplotlib.get_data_path()) / 'fonts/ttf/DejaVuSans-Bold.ttf').is_file()"
